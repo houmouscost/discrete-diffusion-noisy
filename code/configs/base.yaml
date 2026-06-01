@@ -1,0 +1,61 @@
+# Base configuration for all models
+seed: 42
+device: cuda
+
+# Data
+data:
+  dataset: text8           # text8, wikitext103, synthetic_noisy, common_crawl
+  data_dir: ./data
+  seq_len: 256
+  vocab_size: 256           # char-level default; overridden for BPE
+  tokenizer: char           # char or bpe
+  bpe_vocab_size: 4096
+  train_split: 0.9
+  num_workers: 4
+
+# Noise injection (Phase 2 experiments)
+noise:
+  enabled: false
+  noise_type: character     # character, token, semantic, web_mixed
+  noise_rate: 0.0           # p in {0.01, 0.05, 0.1, 0.2, 0.3}
+  char_swap_prob: 0.4       # probability of swap vs insert vs delete
+  char_insert_prob: 0.3
+  char_delete_prob: 0.3
+
+# Model architecture (shared backbone)
+model:
+  n_layers: 6
+  d_model: 384
+  n_heads: 6
+  d_ff: 1536                # 4x d_model
+  dropout: 0.1
+  max_seq_len: 512
+
+# Training
+training:
+  batch_size: 64
+  learning_rate: 3.0e-4
+  weight_decay: 0.01
+  max_steps: 50000
+  warmup_steps: 1000
+  lr_scheduler: cosine
+  grad_clip: 1.0
+  log_every: 100
+  eval_every: 2000
+  save_every: 5000
+  checkpoint_dir: ./checkpoints
+
+# Evaluation
+evaluation:
+  num_samples: 1000
+  sample_length: 256
+  temperature: 1.0
+  compute_memorization: true
+  compute_diversity: true
+  compute_perplexity: true
+
+# Logging
+logging:
+  use_wandb: true
+  project: discrete-diffusion-noisy
+  entity: null

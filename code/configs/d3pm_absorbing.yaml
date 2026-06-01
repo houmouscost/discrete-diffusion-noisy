@@ -1,0 +1,15 @@
+defaults:
+  - base
+
+model_type: d3pm_absorbing
+
+diffusion:
+  n_timesteps: 256
+  transition_type: absorbing  # absorbing state (MASK token)
+  mask_token_id: 256          # one beyond vocab for char-level
+  beta_schedule: linear
+
+training:
+  batch_size: 64
+  learning_rate: 3.0e-4
+  max_steps: 50000

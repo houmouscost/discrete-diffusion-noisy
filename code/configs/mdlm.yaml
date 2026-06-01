@@ -1,0 +1,20 @@
+defaults:
+  - base
+
+model_type: mdlm
+
+diffusion:
+  n_timesteps: 128
+  noise_schedule: loglinear   # MDLM log-linear noise schedule
+  mask_token_id: 256
+
+training:
+  batch_size: 64
+  learning_rate: 1.0e-4
+  max_steps: 50000
+
+polar:
+  enabled: false
+  analysis_steps: 20          # steps for reliability analysis
+  reliability_threshold: 0.9
+  adaptive_schedule: false

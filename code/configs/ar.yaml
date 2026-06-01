@@ -1,0 +1,12 @@
+defaults:
+  - base
+
+model_type: autoregressive
+
+model:
+  causal: true
+
+training:
+  batch_size: 64
+  learning_rate: 3.0e-4
+  max_steps: 50000

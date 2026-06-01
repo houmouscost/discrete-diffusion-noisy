@@ -1,0 +1,36 @@
+# Data
+data/
+*.txt.gz
+*.bin
+*.idx
+
+# Results
+results/
+wandb/
+outputs/
+*.pt
+*.ckpt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+venv/
+.venv/
